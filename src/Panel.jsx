@@ -74,17 +74,38 @@ export function Sheet({ title, reduced }) {
         />
       )}
 
-      <motion.header className="sheet-kicker" variants={rise}>
-        <span>TITLE {title.no}/03</span>
-        <span>{title.code}</span>
+      <motion.header className="sheet-banner" variants={rise}>
+        <p className="sheet-kicker">
+          <span>
+            Title {title.no} / 03
+          </span>
+          <span>{title.code}</span>
+        </p>
+        <h2 className="sheet-name">{title.name}</h2>
+        <p className="sheet-deck">{title.deck}</p>
       </motion.header>
 
-      <motion.h2 className="sheet-name chrome" variants={rise}>
-        {title.name}
-      </motion.h2>
-      <motion.p className="sheet-deck" variants={rise}>
-        {title.deck}
-      </motion.p>
+      <div className="sheet-main">
+      <motion.div className="chips" variants={rise}>
+        {title.platforms.map((p) => (
+          <span className="chip" key={p}>
+            {p}
+          </span>
+        ))}
+        <span className="chip chip-grey">{stats.version}</span>
+        <a className="chip chip-link" href={url} target="_blank" rel="noreferrer" onClick={() => sfx.play('link')}>
+          GitHub repo ↗
+        </a>
+        <a
+          className="chip chip-link chip-grey"
+          href={url + '/releases'}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => sfx.play('link')}
+        >
+          Releases ↗
+        </a>
+      </motion.div>
 
       <div className="sheet-grid">
         <motion.div className="sheet-col sheet-a" variants={cols}>
@@ -138,21 +159,8 @@ export function Sheet({ title, reduced }) {
               </li>
             ))}
           </motion.ol>
-          <motion.a
-            className="repo"
-            href={url}
-            target="_blank"
-            rel="noreferrer"
-            variants={rise}
-            onClick={() => sfx.play('link')}
-          >
-            <span className="repo-label">REPO</span>
-            <span className="repo-url">{title.repo}</span>
-            <span className="repo-arrow" aria-hidden="true">
-              →
-            </span>
-          </motion.a>
         </motion.div>
+      </div>
       </div>
     </motion.article>
   )
@@ -167,21 +175,29 @@ export function EmptySheet({ titles, onPick }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.12 } }}
     >
-      <p className="tray">
-        NO DISC<span className="blink">_</span>
-      </p>
-      <p className="tray-hint">pick a case</p>
-      <ol className="tray-index">
-        {titles.map((t) => (
-          <li key={t.id}>
-            <button type="button" onClick={() => onPick(t.id)}>
-              <span>{t.no}</span>
-              {t.name}
-            </button>
-          </li>
-        ))}
-      </ol>
-      <Barcode value="SANITY-MEDIA-VOL01" className="tray-barcode" />
+      <header className="sheet-banner">
+        <p className="sheet-kicker">
+          <span>sanity.media</span>
+          <span>Vol. 01</span>
+        </p>
+        <h2 className="sheet-name">Contents</h2>
+        <p className="sheet-deck">
+          {titles.length} apps. Pick a case<span className="blink">_</span>
+        </p>
+      </header>
+      <div className="sheet-main">
+        <ol className="tray-index">
+          {titles.map((t) => (
+            <li key={t.id}>
+              <button type="button" onClick={() => onPick(t.id)}>
+                <span>{t.no}</span>
+                {t.name}
+                <i>{t.deck}</i>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
     </motion.article>
   )
 }
