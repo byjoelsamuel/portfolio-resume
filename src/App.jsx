@@ -7,8 +7,12 @@ import { Sheet, EmptySheet } from './Panel.jsx'
 import { Emblem } from './Bits.jsx'
 import FitBox from './FitBox.jsx'
 import * as sfx from './sfx.js'
+import { shortDate } from './useRepoStats.js'
 
 const MOTION_KEY = 'sanity-motion'
+
+// newest push across the three repos, from the fallback values in data.js
+const LAST_PATCH = TITLES.map((t) => t.pushed).sort().at(-1)
 
 // Motion starts from the device's "reduce motion" setting, but the MOTION button
 // in the header overrides it, and that choice is remembered.
@@ -101,42 +105,48 @@ export default function App() {
       {!booting && (
         <div className="page">
           <header className="mast">
-            <div className="mast-brand">
+            <div className="mast-id">
               <Emblem className="mast-emblem" />
-              <span>SANITY.MEDIA</span>
+              <div className="mast-meta">
+                <span>sanity.media</span>
+                <span>
+                  {TITLES.length} apps / last patch {shortDate(LAST_PATCH)}
+                </span>
+              </div>
             </div>
-            <span className="mast-mid">SOFTWARE · VOL.01 · 2026</span>
             <div className="mast-right">
               <button
                 type="button"
-                className="mast-snd"
+                className="mast-btn"
+                aria-label="Contents: close the open case"
+                onClick={() => selectedId && pick(selectedId)}
+              >
+                <span className="lbl">Contents </span>
+                <svg viewBox="0 0 20 16" aria-hidden="true" className="book">
+                  <path d="M10 3C8 1.6 4.6 1.2 1 1.6v11.8c3.6-.4 7 0 9 1.4 2-1.4 5.4-1.8 9-1.4V1.6C15.4 1.2 12 1.6 10 3ZM10 3v11.8" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                className="mast-btn"
                 aria-pressed={motion}
                 aria-label={motion ? 'Turn animations off' : 'Turn animations on'}
                 title="Animations. Starts from your device's reduce-motion setting."
                 onClick={toggleMotion}
               >
-                <span aria-hidden="true">{motion ? '▶' : '❚❚'}</span>
-                <span className="lbl"> MOTION {motion ? 'ON' : 'OFF'}</span>
+                <span aria-hidden="true" className="ico">{motion ? '▶' : '❚❚'}</span>
+                <span className="lbl"> Motion {motion ? 'on' : 'off'}</span>
               </button>
               <button
                 type="button"
-                className="mast-snd"
+                className="mast-btn"
                 aria-pressed={!muted}
                 aria-label={muted ? 'Turn sound on' : 'Turn sound off'}
                 onClick={toggleSound}
               >
-                <span aria-hidden="true">{muted ? '×' : '♪'}</span>
-                <span className="lbl"> SOUND {muted ? 'OFF' : 'ON'}</span>
+                <span aria-hidden="true" className="ico">{muted ? '×' : '♪'}</span>
+                <span className="lbl"> Sound {muted ? 'off' : 'on'}</span>
               </button>
-              <a
-                className="mast-gh"
-                href="https://github.com/byjoelsamuel"
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => sfx.play('link')}
-              >
-                @byjoelsamuel
-              </a>
             </div>
           </header>
 
@@ -158,14 +168,11 @@ export default function App() {
           <main className="layout">
             <section className="left">
               <div className="hero">
-                <p className="hero-kicker">
-                  <span>WORKS</span>
+                <h1 className="hero-name">Joel Samuel</h1>
+                <p className="hero-intro">
+                  A music player with a big EQ, live car data for your phone and Android Auto, and
+                  per-app audio routing for Windows. I use all three and I keep patching them.
                 </p>
-                <h1 className="hero-name chrome">
-                  JOEL
-                  <br />
-                  SAMUEL
-                </h1>
               </div>
 
               <div className="shelf" role="group" aria-label="Projects">
